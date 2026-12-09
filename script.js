@@ -4,6 +4,7 @@
 
 const TASKS_KEY = "studyflow_tasks";
 const SUBJECTS_KEY = "studyflow_subjects";
+const USERNAME_KEY = "studyflow_username"
 
 function loadData(key) {
     try {
@@ -22,6 +23,7 @@ let currentSubjectId = null;
 function saveData() {
     localStorage.setItem(TASKS_KEY, JSON.stringify(tasks));
     localStorage.setItem(SUBJECTS_KEY, JSON.stringify(subjects));
+    localStorage.setItem(USERNAME_KEY, username.textContent);
 }
 
 function generateId() {
@@ -1282,6 +1284,8 @@ document.getElementById("clearData")
     });
 
 
+
+
 // =============================================
 // 13. EMPTY STATE
 // =============================================
@@ -1329,9 +1333,53 @@ function renderDate() {
         .textContent = formattedDate.toUpperCase();
 }
 
-
 // =============================================
-// 15. RENDER EVERYTHING
+// 15. Change User Name
+// =============================================
+
+const username = document.querySelector(".username");
+const savedUsername = localStorage.getItem(USERNAME_KEY)
+if (savedUsername && username) {
+    username.textContent = savedUsername;
+}
+
+function changeUser(){
+    const userPopup = document.createElement("div");
+    const newUserInput = document.createElement("input");
+    const saveUserBtn = document.createElement("button");
+    const cancelBtn = document.createElement("button");
+
+    newUserInput.type = "text";
+    newUserInput.placeholder = "Enter new name: ";
+    userPopup.classList.add("user-popup");
+    saveUserBtn.textContent = "Save";
+    cancelBtn.textContent  = "Cancel"
+
+    document.body.appendChild(userPopup);
+    userPopup.appendChild(newUserInput);
+    userPopup.appendChild(saveUserBtn);
+    userPopup.appendChild(cancelBtn);
+   
+    
+
+    saveUserBtn.addEventListener("click", ()=>{
+        const newUser = newUserInput.value.trim();
+        if(newUser === ""){
+            return;
+        }
+        username.textContent = newUser
+        saveData();
+        userPopup.remove();
+    });
+
+    cancelBtn.addEventListener("click", ()=>{
+        userPopup.remove();
+    })
+
+}
+username.addEventListener("click", changeUser);
+// =============================================
+// 16. RENDER EVERYTHING
 // =============================================
 
 function renderAll() {
