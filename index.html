@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="StudyFlow - a personal academic task manager for students.">
+  <title>StudyFlow | Academic Task Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="StudyFlow home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span>study<span class="brand-light">flow</span></span>
+      </a>
+
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="dashboard"><span class="nav-icon">▦</span> Dashboard</button>
+        <button class="nav-link" data-view="tasks"><span class="nav-icon">☷</span> All tasks <span class="nav-count" id="navTaskCount">0</span></button>
+        <button class="nav-link" data-view="deadlines"><span class="nav-icon">◷</span> Deadlines</button>
+        <button class="nav-link" data-view="subjects"><span class="nav-icon">▤</span> My subjects</button>
+      </nav>
+
+      <div class="subject-nav-head">
+        <span class="sidebar-label">MY SUBJECTS</span>
+        <button class="icon-button small" id="sidebarAddSubject" title="Add subject" aria-label="Add subject">＋</button>
+      </div>
+      <div id="sidebarSubjects" class="sidebar-subjects">
+        <p class="muted tiny sidebar-empty">Your subjects will appear here.</p>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="storage-note">
+          <span class="storage-dot"></span>
+          <div><strong>Saved on this device</strong><small>Your data stays in this browser.</small></div>
+        </div>
+        <button class="nav-link" data-view="settings"><span class="nav-icon">⚙</span> Data & settings</button>
+        <div class="profile-mini">
+          <div class="avatar">D</div>
+          <div><strong>Dwen Wao</strong><small>Personal planner</small></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-button menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+        <div class="breadcrumb"><span>Workspace</span><b>/</b><strong id="breadcrumbCurrent">Dashboard</strong></div>
+        <div class="topbar-actions">
+          <span class="today-label" id="todayLabel"></span>
+          <button class="button button-primary button-small" id="topAddTask">＋ <span>Add task</span></button>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <section class="view active" id="view-dashboard">
+          <div class="welcome-row">
+            <div><p class="eyebrow" id="welcomeDate">YOUR ACADEMIC OVERVIEW</p><h1>Good day<span class="accent-dot">.</span></h1><p class="page-subtitle">A little progress each day adds up. Here's your study overview.</p></div>
+            <button class="button button-primary" id="dashboardAddTask">＋ Add a task</button>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-top"><span>Total tasks</span><span class="stat-icon blue">☷</span></div><strong id="statTotal">0</strong><small>Across all your subjects</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Completed</span><span class="stat-icon green">✓</span></div><strong id="statCompleted">0</strong><small>Tasks you've finished</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Due soon</span><span class="stat-icon amber">◷</span></div><strong id="statSoon">0</strong><small>Due within the next 7 days</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Overdue</span><span class="stat-icon red">!</span></div><strong id="statOverdue">0</strong><small>Past due and still pending</small></article>
+          </div>
+
+          <div class="dashboard-grid">
+            <section class="panel task-panel">
+              <div class="panel-heading"><div><h2>Upcoming tasks</h2><p>Your next deadlines at a glance</p></div><button class="text-button" data-goto="tasks">View all <span>→</span></button></div>
+              <div id="upcomingTasks" class="task-list"></div>
+            </section>
+            <section class="panel progress-panel">
+              <div class="panel-heading"><div><h2>Overall progress</h2><p>Keep moving forward</p></div></div>
+              <div class="progress-ring-wrap"><div class="progress-ring" id="progressRing"><div><strong id="progressPercent">0%</strong><small>completed</small></div></div></div>
+              <div class="progress-legend"><span><i class="legend-dot done"></i> Completed <b id="legendDone">0</b></span><span><i class="legend-dot pending"></i> Remaining <b id="legendPending">0</b></span></div>
+            </section>
+          </div>
+          <section class="panel subject-overview">
+            <div class="panel-heading"><div><h2>Your subjects</h2><p>Tasks organized by class</p></div><button class="text-button" data-goto="subjects">Manage subjects <span>→</span></button></div>
+            <div id="dashboardSubjects" class="subject-grid"></div>
+          </section>
+        </section>
+
+        <section class="view" id="view-tasks">
+          <div class="page-heading-row"><div><p class="eyebrow">STAY ON TRACK</p><h1>All tasks<span class="accent-dot">.</span></h1><p class="page-subtitle">Everything you need to get done, in one place.</p></div><button class="button button-primary" id="tasksAddTask">＋ Add a task</button></div>
+          <div class="toolbar">
+            <label class="search-box"><span>⌕</span><input id="taskSearch" type="search" placeholder="Search tasks..."></label>
+            <select id="taskSubjectFilter" aria-label="Filter by subject"><option value="all">All subjects</option></select>
+            <select id="taskStatusFilter" aria-label="Filter by status"><option value="all">All statuses</option><option value="pending">Pending</option><option value="completed">Completed</option><option value="overdue">Overdue</option></select>
+          </div>
+          <div class="panel"><div id="allTasksList" class="task-list full-task-list"></div></div>
+        </section>
+
+        <section class="view" id="view-deadlines">
+          <div class="page-heading-row"><div><p class="eyebrow">PLAN AHEAD</p><h1>Deadlines<span class="accent-dot">.</span></h1><p class="page-subtitle">Know what's coming up and what needs attention.</p></div></div>
+          <div class="deadline-summary" id="deadlineSummary"></div>
+          <div class="panel"><div class="panel-heading"><div><h2>Deadline schedule</h2><p>Pending tasks ordered by due date</p></div></div><div id="deadlineTasks" class="task-list"></div></div>
+        </section>
+
+        <section class="view" id="view-subjects">
+          <div class="page-heading-row"><div><p class="eyebrow">YOUR CLASSES</p><h1>My subjects<span class="accent-dot">.</span></h1><p class="page-subtitle">Keep every assignment connected to the right subject.</p></div><button class="button button-primary" id="subjectsAddSubject">＋ Add subject</button></div>
+          <div id="subjectsGrid" class="subject-grid large-subject-grid"></div>
+        </section>
+
+        <section class="view" id="view-subject-detail">
+          <button class="back-button" id="backToSubjects">← Back to subjects</button>
+          <div id="subjectDetailHeader"></div>
+          <div class="panel"><div class="panel-heading"><div><h2>Subject tasks</h2><p>Tasks assigned to this subject</p></div><button class="button button-primary button-small" id="subjectAddTask">＋ Add task</button></div><div id="subjectTasks" class="task-list"></div></div>
+        </section>
+
+        <section class="view" id="view-settings">
+          <div class="page-heading-row"><div><p class="eyebrow">YOUR DATA</p><h1>Data & settings<span class="accent-dot">.</span></h1><p class="page-subtitle">Manage your local data and create a backup.</p></div></div>
+          <div class="settings-grid">
+            <section class="panel settings-card"><div class="settings-icon">↓</div><h2>Export your data</h2><p>Download your subjects and tasks as a JSON backup file. Keep it somewhere safe.</p><button class="button button-primary" id="exportData">Export backup</button></section>
+            <section class="panel settings-card"><div class="settings-icon">↑</div><h2>Import your data</h2><p>Restore a backup previously exported from StudyFlow. This replaces the data currently in this browser.</p><label class="button button-outline file-button">Choose backup file<input type="file" id="importFile" accept=".json,application/json" hidden></label></section>
+            <section class="panel settings-card danger-card"><div class="settings-icon">⌫</div><h2>Clear all data</h2><p>Permanently remove all subjects and tasks saved in this browser. Export a backup first if you need one.</p><button class="button button-danger" id="clearData">Clear all data</button></section>
+          </div>
+          <div class="info-banner"><strong>About local storage</strong><p>StudyFlow saves information in this browser on this device. Your data is not automatically shared or synchronized with other devices or browsers. Clearing this browser's site data may erase your saved information.</p></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="taskModal" aria-hidden="true">
+    <form class="modal" id="taskForm">
+      <div class="modal-heading"><div><p class="eyebrow">TASK DETAILS</p><h2 id="taskModalTitle">Add a task</h2></div><button type="button" class="icon-button close-modal" data-close="taskModal" aria-label="Close">×</button></div>
+      <input type="hidden" id="taskId">
+      <label>Task title <span class="required">*</span><input id="taskTitle" type="text" placeholder="e.g. Finish HTML activity" maxlength="90" required></label>
+      <label>Subject <span class="required">*</span><select id="taskSubject" required><option value="">Choose a subject</option></select></label>
+      <div class="form-row"><label>Deadline <span class="required">*</span><input id="taskDeadline" type="date" required></label><label>Priority<select id="taskPriority"><option value="medium">Medium</option><option value="high">High</option><option value="low">Low</option></select></label></div>
+      <label>Description <span class="optional">(optional)</span><textarea id="taskDescription" rows="3" placeholder="Add a few details about this task..."></textarea></label>
+      <div class="modal-actions"><button type="button" class="button button-outline" data-close="taskModal">Cancel</button><button type="submit" class="button button-primary">Save task</button></div>
+    </form>
+  </div>
+
+  <div class="modal-backdrop" id="subjectModal" aria-hidden="true">
+    <form class="modal compact-modal" id="subjectForm">
+      <div class="modal-heading"><div><p class="eyebrow">SUBJECT DETAILS</p><h2 id="subjectModalTitle">Add a subject</h2></div><button type="button" class="icon-button close-modal" data-close="subjectModal" aria-label="Close">×</button></div>
+      <input type="hidden" id="subjectId">
+      <label>Subject name <span class="required">*</span><input id="subjectName" type="text" placeholder="e.g. Web System Technologies" maxlength="70" required></label>
+      <label>Subject color
+        <div class="color-options" id="colorOptions">
+          <label><input type="radio" name="subjectColor" value="#3989C9" checked><span style="--swatch:#3989C9"></span></label>
+          <label><input type="radio" name="subjectColor" value="#8B70C9"><span style="--swatch:#8B70C9"></span></label>
+          <label><input type="radio" name="subjectColor" value="#319B79"><span style="--swatch:#319B79"></span></label>
+          <label><input type="radio" name="subjectColor" value="#D69A45"><span style="--swatch:#D69A45"></span></label>
+          <label><input type="radio" name="subjectColor" value="#D66E82"><span style="--swatch:#D66E82"></span></label>
+          <label><input type="radio" name="subjectColor" value="#64748B"><span style="--swatch:#64748B"></span></label>
+        </div>
+      </label>
+      <div class="modal-actions"><button type="button" class="button button-outline" data-close="subjectModal">Cancel</button><button type="submit" class="button button-primary">Save subject</button></div>
+    </form>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
