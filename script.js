@@ -1409,3 +1409,11 @@ renderAll();
 showView("dashboard");
 
 console.log("StudyFlow initialized successfully!");
+
+function loadName(){
+    const workspaceName = document.querySelector(".sidebar-label");
+    const breadcrumb = document.querySelector(".workspace-breadcrumb");
+workspaceName.textContent = `${savedUsername}'s Workspace`
+breadcrumb.textContent = `${savedUsername}'s Workspace`
+}
+loadName();
